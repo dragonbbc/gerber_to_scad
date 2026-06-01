@@ -13,8 +13,18 @@ class ConversionError(Exception):
 
 def create_stl(stencil: Stencil):
     file_id = uuid.uuid4()
-    scad_filename = f"/tmp/gts-{file_id}.scad"
-    stl_filename = f"/tmp/gts-{file_id}.stl"
+    
+    tmpdir = tempfile.gettempdir()
+    
+    scad_filename = os.path.join(
+        tmpdir,
+        f"gts-{file_id}.scad"
+    )
+
+    stl_filename = os.path.join(
+        tmpdir,
+        f"gts-{file_id}.stl"
+    )
 
     with open(scad_filename, "w") as scad_file:
         scad_file.write(convert(stencil))
